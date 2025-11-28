@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Bookings - DreamTravel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">Dream<span>Travel</span></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="bookings.html">My Bookings</a>
+      <a href="login.html" id="nav-login">Login</a>
+      <a href="signup.html" id="nav-signup">Sign Up</a>
+      <a href="#" id="nav-logout" style="display:none">Logout</a>
+    </nav>
+  </header>
+
+  <section class="popular">
+    <h2>Your Bookings</h2>
+    <div id="bookingsList" class="destinations"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 DreamTravel | Offline Demo</p>
+  </footer>
+
+  <script>
+    function renderBookings(){
+      const current = localStorage.getItem('dt_current_user');
+      const container = document.getElementById('bookingsList');
+      container.innerHTML='';
+      if(!current){ container.innerHTML='<p style="padding:20px">Please login to see your bookings. <a href="login.html">Login</a></p>'; return; }
+      const all = JSON.parse(localStorage.getItem('dt_bookings')||'[]');
+      const my = all.filter(b => b.user === current);
+      if(my.length===0){ container.innerHTML='<p style="padding:20px">No bookings yet. Book a trip from the home page.</p>'; return; }
+      my.forEach(b => {
+        const el = document.createElement('div');
+        el.className='card';
+        el.innerHTML = `
+          <img src="images/${b.image}" alt="${b.destination}">
+          <div class="card-body">
+            <h3>${b.destination}, ${b.country}</h3>
+            <p class="price">Total: $${b.total} (${b.travellers} travellers)</p>
+            <p>Dates: ${b.date}</p>
+            <p>Booked by: ${b.userName}</p>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // show login state
+    (function(){
+      const current = localStorage.getItem('dt_current_user');
+      document.getElementById('nav-login').style.display = current ? 'none' : 'inline-block';
+      document.getElementById('nav-signup').style.display = current ? 'none' : 'inline-block';
+      const logout = document.getElementById('nav-logout');
+      if(current){ logout.style.display='inline-block'; logout.addEventListener('click', ()=>{ localStorage.removeItem('dt_current_user'); window.location.href='index.html'; })}
+    })();
+
+    renderBookings();
+  </script>
+</body>
+</html>
