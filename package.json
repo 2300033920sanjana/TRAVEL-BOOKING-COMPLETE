@@ -1,0 +1,12 @@
+{
+  "name": "travel-booking-complete",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://2300033920sanjana.github.io/TRAVEL-BOOKING-COMPLETE",
+  "scripts": {
+    "deploy": "gh-pages -d ."
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

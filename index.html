@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DreamTravel - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">Dream<span>Travel</span></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="bookings.html">My Bookings</a>
+      <a href="login.html" id="nav-login">Login</a>
+      <a href="signup.html" id="nav-signup">Sign Up</a>
+      <a href="#" id="nav-logout" style="display:none">Logout</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Explore the world. Book with confidence.</h2>
+      <p>Choose destination, select dates and complete booking — works fully offline.</p>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search destination or country" />
+        <button id="searchBtn">Search</button>
+        <button id="showAllBtn">Show All</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="popular">
+    <h2>Destinations & Packages</h2>
+    <div id="cards" class="destinations"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 DreamTravel | Offline Demo</p>
+  </footer>
+
+  <template id="card-template">
+    <div class="card">
+      <img class="card-img" src="" alt="">
+      <div class="card-body">
+        <h3 class="card-title"></h3>
+        <p class="card-country"></p>
+        <p class="price"></p>
+        <div class="card-actions">
+          <button class="btn-book">Book Now</button>
+          <button class="btn-details">Details</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <div id="modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <span id="modal-close" class="close">&times;</span>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
